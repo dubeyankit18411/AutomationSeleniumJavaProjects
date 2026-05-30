@@ -26,13 +26,15 @@ public class TC01 {
 		driver.findElement(By.xpath("//input[@name='password']")).sendKeys("12345");
 		driver.findElement(By.xpath("//input[@name='confirm']")).sendKeys("12345");
 		driver.findElement(By.xpath("//input[@name='agree']")).click();
-		driver.findElement(By.xpath("//input[@value=\"Continue\"]")).click();
+		driver.findElement(By.xpath("//span[text()=\"My Account\"]")).click();
+		driver.findElement(By.xpath("//a[text()=\"Register\"]")).click();
 		Assert.assertTrue(driver.findElement(By.linkText("Logout")).isDisplayed());
 		
 		String expectedText= "Your Account Has Been Created!";
 		Assert.assertEquals(driver.findElement(By.xpath("//h1[text()=\"Your Account Has Been Created!\"]")).getText(), expectedText);
 		driver.findElement(By.xpath("//a[text()=\"Continue\"]")).click();
 		Assert.assertTrue(driver.findElement(By.xpath("//a[text()=\"Edit your account information\"]")).isDisplayed());
+		
 		
 		driver.quit();
 
